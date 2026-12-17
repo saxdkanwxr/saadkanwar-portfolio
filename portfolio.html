@@ -33,9 +33,10 @@
 
         <nav class="nav-links">
             <a href="index.html">Home</a>
-            <a class="active" href="portfolio.html">Work</a>
+            <a class="active" aria-current="page" href="portfolio.html">Work</a>
             <a href="photography.html">Photography</a>
             <a href="about.html">About</a>
+            <a class="contact-link" href="#contact">Contact</a>
         </nav>
 
     </div>
@@ -57,18 +58,26 @@
                 </h1>
 
                 <p class="section-subtitle">
-                    A mix of broadcast, commercial, branded, documentary and short-form work.
+                    Explore my editing and colour work across television, commercials, promos and corporate films.
                 </p>
 
             </div>
 
 
 
+            <div class="filters" role="group" aria-label="Filter projects" hidden>
+                <button data-filter="all" aria-pressed="true">All work</button>
+                <button data-filter="broadcast" aria-pressed="false">Television</button>
+                <button data-filter="brand" aria-pressed="false">Commercial &amp; branded</button>
+                <button data-filter="short" aria-pressed="false">Promos &amp; reels</button>
+                <button data-filter="corporate" aria-pressed="false">Corporate</button>
+            </div>
+            <div class="sr-only" role="status"></div>
             <div class="portfolio-grid">
 
     <!-- EAST HARBOUR HEROES S3 E04 -->
 
-    <article class="project">
+    <article class="project" data-categories="broadcast short">
 
         <div class="video-wrapper">
             <iframe
@@ -98,7 +107,7 @@
 
     <!-- EAST HARBOUR HEROES S3 E10 -->
 
-    <article class="project">
+    <article class="project" data-categories="broadcast short">
 
         <div class="video-wrapper">
             <iframe
@@ -128,7 +137,7 @@
 
     <!-- DEMO REEL -->
 
-    <article class="project">
+    <article class="project" data-categories="short">
 
         <div class="video-wrapper">
             <iframe
@@ -158,7 +167,7 @@
 
     <!-- HAUNTING OF HEXWOOD -->
 
-    <article class="project">
+    <article class="project" data-categories="brand short">
 
         <div class="video-wrapper">
             <iframe
@@ -188,7 +197,7 @@
 
     <!-- NIKE MOCK COMMERCIAL -->
 
-    <article class="project">
+    <article class="project" data-categories="brand">
 
         <div class="video-wrapper">
             <iframe
@@ -218,7 +227,7 @@
 
     <!-- MA PILATES -->
 
-    <article class="project">
+    <article class="project" data-categories="brand">
 
         <div class="video-wrapper">
             <iframe
@@ -248,7 +257,7 @@
 
     <!-- TOPDRONE -->
 
-    <article class="project">
+    <article class="project" data-categories="brand short">
 
         <div class="video-wrapper">
             <iframe
@@ -278,7 +287,7 @@
 
     <!-- NIAGARA RAPIDS -->
 
-    <article class="project">
+    <article class="project" data-categories="short">
 
         <div class="video-wrapper">
             <iframe
@@ -308,7 +317,7 @@
 
     <!-- METROLINX -->
 
-    <article class="project">
+    <article class="project" data-categories="corporate">
 
         <div class="video-wrapper">
             <iframe
@@ -338,7 +347,7 @@
 
     <!-- BVGLAZING -->
 
-    <article class="project">
+    <article class="project" data-categories="corporate">
 
         <div class="video-wrapper">
             <iframe
@@ -371,6 +380,65 @@
 
     </section>
 
+
+
+    <section class="about-contact" id="contact">
+
+        <div class="container">
+
+            <div class="about-contact-inner">
+
+                <div>
+
+                    <span class="about-contact-label">
+                        Contact
+                    </span>
+
+                    <h2>
+                        Have a project in mind?
+                    </h2>
+                    <p class="contact-copy">I’m available for freelance editing, colour grading and post-production. Send me a brief, a rough cut or a few words about your project.</p>
+
+                </div>
+
+
+                <div class="about-contact-details">
+
+                    <a
+                        class="about-email"
+                        href="mailto:saxdkanwxr@gmail.com"
+                    >
+                        saxdkanwxr@gmail.com
+                    </a>
+
+                    <div class="about-socials">
+
+                        <a
+                            href="https://www.linkedin.com/in/saad-kanwar/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            LinkedIn <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                        </a>
+
+                        <a
+                            href="https://www.instagram.com/saadseye/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Instagram <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1H11V10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
 </main>
 
 
@@ -386,5 +454,30 @@
 </footer>
 
 
+<script>
+    const filters = document.querySelector('.filters');
+    const projects = document.querySelectorAll('.project');
+    filters.hidden = false;
+    filters.addEventListener('click', event => {
+        const selected = event.target.closest('button');
+        if (!selected) return;
+        const category = selected.dataset.filter;
+        filters.querySelectorAll('button').forEach(button => {
+            button.setAttribute('aria-pressed', button === selected);
+        });
+        let count = 0;
+        projects.forEach(project => {
+            const visible = category === 'all' || project.dataset.categories.split(' ').includes(category);
+            if (!visible && !project.hidden) {
+                // Unload a hidden player so audio cannot continue behind the grid.
+                const player = project.querySelector('iframe');
+                player.replaceWith(player.cloneNode());
+            }
+            project.hidden = !visible;
+            if (visible) count++;
+        });
+        document.querySelector('[role="status"]').textContent = count + ' projects shown';
+    });
+</script>
 </body>
 </html>
